@@ -1,0 +1,1062 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مختبر الخيمياء الكونية لتبديد الكتلة - إشراف محمد ماجد الفريجي</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo for Arabic & Orbitron for Sci-Fi vibe -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #050508;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        .font-scifi {
+            font-family: 'Orbitron', sans-serif;
+        }
+        /* Custom Neon Glows */
+        .neon-border-cyan {
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+            border: 1px solid rgba(6, 182, 212, 0.6);
+        }
+        .neon-border-purple {
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
+            border: 1px solid rgba(139, 92, 246, 0.6);
+        }
+        .neon-border-pink {
+            box-shadow: 0 0 15px rgba(236, 72, 153, 0.4);
+            border: 1px solid rgba(236, 72, 153, 0.6);
+        }
+        .neon-text-green {
+            text-shadow: 0 0 8px rgba(16, 185, 129, 0.8);
+        }
+        /* Glassmorphism */
+        .glass-panel {
+            background: rgba(15, 15, 25, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        /* Keyframe Animations */
+        @keyframes pulse-slow {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.05); opacity: 1; }
+        }
+        .pulse-element {
+            animation: pulse-slow 4s infinite ease-in-out;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .float-element {
+            animation: float 6s infinite ease-in-out;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050508;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e1b4b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4338ca;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen">
+
+    <!-- Interactive Canvas Background -->
+    <canvas id="cosmicCanvas" class="fixed top-0 left-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Custom Floating Notifications Container -->
+    <div id="notification-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+    <!-- Header / Nav -->
+    <header class="relative z-10 w-full glass-panel border-b border-purple-900/40 py-4 px-6 md:px-12 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-cyan-500 to-purple-600 flex items-center justify-center neon-border-cyan pulse-element">
+                <i class="fa-solid fa-atom text-white text-xl animate-spin" style="animation-duration: 10s;"></i>
+            </div>
+            <div>
+                <h1 class="text-xl md:text-2xl font-black bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-500 bg-clip-text text-transparent">
+                    مختبر الخيمياء الكونية لتبديد الكتلة
+                </h1>
+                <p class="text-xs text-cyan-300 font-scifi tracking-widest">MASS TRANSMUTATION LAB v4.0</p>
+            </div>
+        </div>
+        
+        <div class="flex flex-wrap items-center gap-4 text-xs md:text-sm">
+            <div class="px-3 py-1.5 rounded-full bg-cyan-950/50 border border-cyan-800 text-cyan-300 flex items-center gap-2">
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping"></span>
+                معدل طاقة الجاذبية: متزن
+            </div>
+            <!-- Binaural Beats Control -->
+            <button id="synthBtn" class="px-4 py-1.5 rounded-full bg-purple-900/50 border border-purple-500 text-purple-200 hover:bg-purple-600 hover:text-white transition duration-300 flex items-center gap-2 neon-border-purple">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>تفعيل ذبذبات حرق الدهون</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="relative z-10 max-w-7xl mx-auto px-4 py-8 md:py-12 flex flex-col gap-12">
+
+        <!-- Introduction Section: Cosmic Welcome -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 flex flex-col gap-6">
+                <div class="inline-block px-3 py-1 bg-pink-500/10 text-pink-400 rounded-lg text-sm font-semibold border border-pink-500/30 w-fit">
+                    تحدي قوانين الطبيعة المعتادة
+                </div>
+                <h2 class="text-4xl md:text-6xl font-black leading-tight">
+                    حول كتلتك البيولوجية إلى <span class="text-cyan-400">طاقة كونية</span> طائرة!
+                </h2>
+                <p class="text-gray-300 leading-relaxed text-base md:text-lg">
+                    مرحباً بك في المختبر الكيميائي السري. نحن لا نؤمن بالحميات المملة وحساب السعرات البائس. هنا، نعتبر وزنك الزائد عبارة عن "طاقة محبوسة" سنقوم بتحريرها لتسبح في الفضاء كـ <span class="text-pink-400 font-bold">فوتونات ساطعة</span>. أدخل تشفيرك البيولوجي بالأسفل لنبدأ عملية التفكيك الذري!
+                </p>
+                <div class="flex flex-wrap gap-4 mt-2">
+                    <a href="#lab-calculator" class="px-6 py-3 bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-600 hover:to-purple-700 text-white font-bold rounded-xl transition duration-300 transform hover:scale-105 shadow-lg neon-border-cyan flex items-center gap-3">
+                        <i class="fa-solid fa-calculator"></i>
+                        بدء التشفير الكيميائي للجسد
+                    </a>
+                    <a href="#exercise-bay" class="px-6 py-3 bg-slate-900/80 border border-slate-700 hover:bg-slate-800 text-slate-300 font-bold rounded-xl transition duration-300 flex items-center gap-3">
+                        <i class="fa-solid fa-person-running"></i>
+                        محاكي الهولوغرام الحركي
+                    </a>
+                </div>
+            </div>
+            <div class="lg:col-span-5 flex justify-center items-center relative">
+                <!-- Weird Holographic Core Object -->
+                <div class="w-72 h-72 md:w-96 md:h-96 rounded-full border-4 border-dashed border-cyan-500/30 flex items-center justify-center p-8 animate-spin" style="animation-duration: 25s;">
+                    <div class="w-full h-full rounded-full border border-purple-500/40 flex items-center justify-center p-8 animate-reverse" style="animation: spin 15s linear infinite reverse;">
+                        <div class="w-full h-full rounded-full bg-gradient-to-tr from-cyan-500/20 to-purple-500/20 blur-sm"></div>
+                    </div>
+                </div>
+                <div class="absolute w-56 h-56 glass-panel rounded-2xl flex flex-col items-center justify-center gap-4 text-center p-6 neon-border-pink float-element">
+                    <div class="w-16 h-16 rounded-full bg-pink-500/20 flex items-center justify-center">
+                        <i class="fa-solid fa-gauge-high text-pink-400 text-3xl"></i>
+                    </div>
+                    <div>
+                        <span class="block text-2xl font-scifi font-black text-pink-400" id="liveLossCounter">0.000000</span>
+                        <span class="text-xs text-slate-400">جرام تم تشتيتها كونياً الآن</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Cosmic Calculator Section -->
+        <section id="lab-calculator" class="glass-panel rounded-3xl p-6 md:p-10 neon-border-purple relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-purple-500/5 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="text-center mb-8">
+                <h3 class="text-2xl md:text-3xl font-black text-purple-300 flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-fingerprint animate-pulse text-purple-400"></i>
+                    محلل البصمة البيولوجية والدهون الكونية
+                </h3>
+                <p class="text-sm text-slate-400 mt-2">أدخل شفرة جسدك الحالية وسيقوم المحرك بحساب تفكك الدهون والكربوهيدرات والماء بدقة ذرية</p>
+            </div>
+
+            <!-- Input Form grid -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <!-- Gender -->
+                <div class="flex flex-col gap-2">
+                    <label class="text-sm font-bold text-slate-300">النوع الكوني</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" id="gender-male" onclick="setGender('male')" class="py-3 px-4 rounded-xl bg-cyan-950/40 border-2 border-cyan-500 text-cyan-300 font-bold transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-mars text-lg"></i> ذكر
+                        </button>
+                        <button type="button" id="gender-female" onclick="setGender('female')" class="py-3 px-4 rounded-xl bg-slate-900/50 border border-slate-700 text-slate-400 font-bold transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-venus text-lg"></i> أنثى
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Weight -->
+                <div class="flex flex-col gap-2">
+                    <label for="input-weight" class="text-sm font-bold text-slate-300">الوزن الحالي (كجم)</label>
+                    <div class="relative">
+                        <input type="number" id="input-weight" value="85" min="30" max="250" class="w-full bg-slate-950/80 border border-slate-700 focus:border-purple-500 focus:ring-1 focus:ring-purple-500 rounded-xl px-4 py-3 text-lg font-scifi font-bold text-purple-300 focus:outline-none transition">
+                        <span class="absolute left-4 top-3.5 text-xs text-slate-500 font-scifi">KG</span>
+                    </div>
+                </div>
+
+                <!-- Height -->
+                <div class="flex flex-col gap-2">
+                    <label for="input-height" class="text-sm font-bold text-slate-300">الطول العمودي (سم)</label>
+                    <div class="relative">
+                        <input type="number" id="input-height" value="175" min="100" max="250" class="w-full bg-slate-950/80 border border-slate-700 focus:border-purple-500 focus:ring-1 focus:ring-purple-500 rounded-xl px-4 py-3 text-lg font-scifi font-bold text-purple-300 focus:outline-none transition">
+                        <span class="absolute left-4 top-3.5 text-xs text-slate-500 font-scifi">CM</span>
+                    </div>
+                </div>
+
+                <!-- Age -->
+                <div class="flex flex-col gap-2">
+                    <label for="input-age" class="text-sm font-bold text-slate-300">الدوران حول الشمس (العمر بالسنين)</label>
+                    <div class="relative">
+                        <input type="number" id="input-age" value="26" min="10" max="100" class="w-full bg-slate-950/80 border border-slate-700 focus:border-purple-500 focus:ring-1 focus:ring-purple-500 rounded-xl px-4 py-3 text-lg font-scifi font-bold text-purple-300 focus:outline-none transition">
+                        <span class="absolute left-4 top-3.5 text-xs text-slate-500 font-scifi">YRS</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity & Target Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                <!-- Activity level -->
+                <div class="flex flex-col gap-2">
+                    <label class="text-sm font-bold text-slate-300">معدل الانبعاث الحركي اليومي</label>
+                    <select id="input-activity" class="w-full bg-slate-950/80 border border-slate-700 focus:border-purple-500 focus:ring-1 focus:ring-purple-500 rounded-xl px-4 py-3 text-slate-300 focus:outline-none transition">
+                        <option value="1.2">ساكن كالكويكبات (خامل تماماً)</option>
+                        <option value="1.375" selected>دوران خفيف (تمرين بسيط 1-3 أيام بالاسبوع)</option>
+                        <option value="1.55">إشعاع معتدل (تمارين قوية 3-5 أيام بالاسبوع)</option>
+                        <option value="1.725">نشاط كوني جبار (تمارين شاقة يومياً)</option>
+                    </select>
+                </div>
+
+                <!-- Target Weight to lose -->
+                <div class="flex flex-col gap-2">
+                    <label for="input-target" class="text-sm font-bold text-slate-300">الوزن المستهدف كيميائياً (كجم)</label>
+                    <div class="relative">
+                        <input type="number" id="input-target" value="70" min="30" max="200" class="w-full bg-slate-950/80 border border-slate-700 focus:border-purple-500 focus:ring-1 focus:ring-purple-500 rounded-xl px-4 py-3 text-lg font-scifi font-bold text-purple-300 focus:outline-none transition">
+                        <span class="absolute left-4 top-3.5 text-xs text-slate-500 font-scifi">TARGET KG</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calculate Button -->
+            <div class="mt-8 flex justify-center">
+                <button onclick="calculateCosmicFate()" class="px-10 py-4 bg-gradient-to-r from-purple-600 via-pink-500 to-cyan-500 text-white font-black text-lg rounded-2xl transition duration-300 transform hover:scale-105 hover:rotate-1 shadow-2xl flex items-center gap-3">
+                    <i class="fa-solid fa-bolt animate-bounce"></i>
+                    شغّل خوارزمية التفتيت الذري
+                </button>
+            </div>
+
+            <!-- Results Panel (Hidden initially until click, then animated) -->
+            <div id="results-panel" class="mt-10 border-t border-slate-800 pt-8 hidden">
+                <h4 class="text-xl font-bold text-cyan-400 mb-6 flex items-center gap-2">
+                    <i class="fa-solid fa-chart-line"></i> وثيقة تفكيك الكتلة المستخرجة:
+                </h4>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                    <!-- Stat 1: Body Fat estimate -->
+                    <div class="bg-slate-950/60 p-5 rounded-2xl border border-cyan-900/40 text-center">
+                        <span class="text-xs text-slate-400 block uppercase tracking-wider mb-2">تقدير نسبة الدهون الكلية</span>
+                        <span id="res-fat-pct" class="text-3xl font-scifi font-black text-cyan-300">-- %</span>
+                        <span class="block text-[10px] text-cyan-500 mt-2">مخزون الوقود الخام المتراكم</span>
+                    </div>
+                    <!-- Stat 2: Calories need to maintain -->
+                    <div class="bg-slate-950/60 p-5 rounded-2xl border border-purple-900/40 text-center">
+                        <span class="text-xs text-slate-400 block uppercase tracking-wider mb-2">الحفاظ المادي (سعرات اليوم)</span>
+                        <span id="res-calories-maintain" class="text-3xl font-scifi font-black text-purple-300">--</span>
+                        <span class="block text-[10px] text-purple-500 mt-2">سعر حراري للبقاء ساكناً</span>
+                    </div>
+                    <!-- Stat 3: Weight to Lose -->
+                    <div class="bg-slate-950/60 p-5 rounded-2xl border border-pink-900/40 text-center">
+                        <span class="text-xs text-slate-400 block uppercase tracking-wider mb-2">الكتلة الواجب نفيها للفضاء</span>
+                        <span id="res-mass-to-lose" class="text-3xl font-scifi font-black text-pink-400">-- كجم</span>
+                        <span class="block text-[10px] text-pink-500 mt-2">سوف نحولها إلى فوتونات ضوئية</span>
+                    </div>
+                    <!-- Stat 4: Deficit Calories -->
+                    <div class="bg-slate-950/60 p-5 rounded-2xl border border-amber-900/40 text-center">
+                        <span class="text-xs text-slate-400 block uppercase tracking-wider mb-2">توصية الحرق الكونية</span>
+                        <span id="res-calories-burn" class="text-3xl font-scifi font-black text-amber-300">--</span>
+                        <span class="block text-[10px] text-amber-500 mt-2">تناول هذا لتبديد الوزن بأمان</span>
+                    </div>
+                    <!-- Sci-Fi Stat 5: Cosmic Dust equivalence -->
+                    <div class="bg-slate-950/60 p-5 rounded-2xl border border-emerald-900/40 text-center">
+                        <span class="text-xs text-slate-400 block uppercase tracking-wider mb-2">المعادل الكوني لوزنك المفقود</span>
+                        <span id="res-cosmic-energy" class="text-2xl font-scifi font-black text-emerald-300">--</span>
+                        <span class="block text-[10px] text-emerald-500 mt-2">قوة ضوئية تنطلق بمجرد اختفائه!</span>
+                    </div>
+                </div>
+
+                <!-- Custom Graphic Indicator of Macronutrients -->
+                <div class="mt-8 bg-slate-900/40 p-6 rounded-2xl border border-slate-800">
+                    <h5 class="text-sm font-bold text-slate-300 mb-4 text-center md:text-right">التوزيع الخيميائي للعناصر المغذية لتبديد الدهون:</h5>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+                        <div class="flex flex-col gap-2">
+                            <div class="flex justify-between text-xs">
+                                <span class="text-emerald-400 font-bold">بناة الهيكل (البروتينات)</span>
+                                <span id="macro-protein-g" class="font-scifi">0g</span>
+                            </div>
+                            <div class="w-full bg-slate-950 rounded-full h-3 overflow-hidden border border-slate-800">
+                                <div id="bar-protein" class="bg-emerald-500 h-full rounded-full transition-all duration-1000" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <div class="flex justify-between text-xs">
+                                <span class="text-amber-400 font-bold">مخازن الطاقة الفورية (الكاربوهيدرات المحددة)</span>
+                                <span id="macro-carbs-g" class="font-scifi">0g</span>
+                            </div>
+                            <div class="w-full bg-slate-950 rounded-full h-3 overflow-hidden border border-slate-800">
+                                <div id="bar-carbs" class="bg-amber-500 h-full rounded-full transition-all duration-1000" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <div class="flex justify-between text-xs">
+                                <span class="text-pink-400 font-bold">الدهون الذرية المفيدة</span>
+                                <span id="macro-fats-g" class="font-scifi">0g</span>
+                            </div>
+                            <div class="w-full bg-slate-950 rounded-full h-3 overflow-hidden border border-slate-800">
+                                <div id="bar-fats" class="bg-pink-500 h-full rounded-full transition-all duration-1000" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Real Food Alchemist: Mapped to actual foods (No dry names!) -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <div class="lg:col-span-7 glass-panel rounded-3xl p-6 md:p-8 neon-border-pink flex flex-col justify-between">
+                <div>
+                    <h3 class="text-2xl font-black text-pink-300 mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-mortar-pestle"></i> مذبح الأغذية الحقيقية (بديل المصطلحات الجافة)
+                    </h3>
+                    <p class="text-sm text-slate-400 mb-6">
+                        وداعاً للكلمات المعقدة! لقد قمنا بفرز ما يجب عليك التهامه بكثرة لتبديد الدهون، وما يجب عليك تجنبه أو الحذر منه، بمسميات حقيقية من ثلاجتك! انقر على الطعام لتكتشف حقيقته الذرية وتفاعله مع جسدك.
+                    </p>
+
+                    <!-- Food Switchable Categories -->
+                    <div class="flex gap-2 mb-6">
+                        <button onclick="switchFoodTab('high')" id="tab-high" class="px-4 py-2 rounded-xl bg-emerald-950/50 border border-emerald-500 text-emerald-300 text-xs md:text-sm font-bold transition">
+                            أغذية كيميائية خارقة (زِدْ منها بكثرة)
+                        </button>
+                        <button onclick="switchFoodTab('low')" id="tab-low" class="px-4 py-2 rounded-xl bg-slate-900/50 border border-slate-800 text-slate-400 text-xs md:text-sm font-bold transition">
+                            أغذية ملغومة بالطاقة (قلل منها بحرص)
+                        </button>
+                    </div>
+
+                    <!-- Food Items Container (High-Satiety, Weight Loss friendly) -->
+                    <div id="foods-high-container" class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                        <!-- Egg -->
+                        <div onclick="inspectFood('البيض المسلوق', 'بروتين خارق للبناء العضلي ومكافحة الجوع لساعات طويلة.', 'بيضتان مسلوقتان', '140 سعر حراري', '🥚')" class="bg-slate-900/40 hover:bg-emerald-950/20 p-4 rounded-xl border border-slate-800 hover:border-emerald-700/60 transition duration-300 cursor-pointer text-center group">
+                            <span class="text-3xl block mb-2 group-hover:scale-125 transition">🥚</span>
+                            <span class="block text-sm font-bold text-slate-200">البيض المسلوق</span>
+                            <span class="text-[11px] text-emerald-400">منجم بروتين خالص</span>
+                        </div>
+                        <!-- Cucumber -->
+                        <div onclick="inspectFood('الخيار الأخضر الطازج', 'ماء وألياف تقريباً، يمكنك أكل كميات عملاقة منه لملء المعدة دون أي زيادة تذكر في الوزن.', 'حبتان كبيرتان', '30 سعر حراري', '🥒')" class="bg-slate-900/40 hover:bg-emerald-950/20 p-4 rounded-xl border border-slate-800 hover:border-emerald-700/60 transition duration-300 cursor-pointer text-center group">
+                            <span class="text-3xl block mb-2 group-hover:scale-125 transition">🥒</span>
+                            <span class="block text-sm font-bold text-slate-200">الخيار الأخضر</span>
+                            <span class="text-[11px] text-emerald-400">تدمير مباشر للجوع</span>
+                        </div>
+                        <!-- Chicken Breast -->
+                        <div onclick="inspectFood('صدر الدجاج المشوي', 'الملك الحقيقي لبناء عضلاتك وحرق الدهون. لا يحتوي على دهون ضارة ويهضمه الجسم ببطء مذهل.', '150 جرام صدر مشوي', '240 سعر حراري', '🍗')" class="bg-slate-900/40 hover:bg-emerald-950/20 p-4 rounded-xl border border-slate-800 hover:border-emerald-700/60 transition duration-300 cursor-pointer text-center group">
+                            <span class="text-3xl block mb-2 group-hover:scale-125 transition">🍗</span>
+                            <span class="block text-sm font-bold text-slate-200">صدر الدجاج المشوي</span>
+                            <span class="text-[11px] text-emerald-400">بناء هيكلي مذهل</span>
+                        </div>
+                        <!-- Boiled Potato -->
+                        <div onclick="inspectFood('البطاطس المسلوقة', 'أعلى طعام يعطي شعوراً بالشبع في كوكب الأرض قاطبة! تجنب قليها بالزيت لتفادي قنابل السعرات الكامنة.', 'حبة متوسطة مسلوقة', '130 سعر حراري', '🥔')" class="bg-slate-900/40 hover:bg-emerald-950/20 p-4 rounded-xl border border-slate-800 hover:border-emerald-700/60 transition duration-300 cursor-pointer text-center group">
+                            <span class="text-3xl block mb-2 group-hover:scale-125 transition">🥔</span>
+                            <span class="block text-sm font-bold text-slate-200">البطاطس المسلوقة</span>
+                            <span class="text-[11px] text-emerald-400">شبع أسطوري طويل</span>
+                        </div>
+                        <!-- Apple -->
+                        <div onclick="inspectFood('التفاح الأحمر أو الأخضر', 'يحتوي على ألياف البكتين التي تبطئ الهضم وتكبح رغبتك في التهام الحلويات المصنعة.', 'حبة تفاحة كاملة', '80 سعر حراري', '🍎')" class="bg-slate-900/40 hover:bg-emerald-950/20 p-4 rounded-xl border border-slate-800 hover:border-emerald-700/60 transition duration-300 cursor-pointer text-center group">
+                            <span class="text-3xl block mb-2 group-hover:scale-125 transition">🍎</span>
+                            <span class="block text-sm font-bold text-slate-200">التفاح الذكي</span>
+                            <span class="text-[11px] text-emerald-400">كابح السكريات</span>
+                        </div>
+                        <!-- Oats -->
+                        <div onclick="inspectFood('الشوفان الطبيعي بالماء', 'يتمدد في معدتك كالإسفنج ويمد خلاياك بطاقة مستمرة وهادئة تدوم طوال النهار.', '4 ملاعق كبيرة شوفان', '150 سعر حراري', '🥣')" class="bg-slate-900/40 hover:bg-emerald-950/20 p-4 rounded-xl border border-slate-800 hover:border-emerald-700/60 transition duration-300 cursor-pointer text-center group">
+                            <span class="text-3xl block mb-2 group-hover:scale-125 transition">🥣</span>
+                            <span class="block text-sm font-bold text-slate-200">الشوفان بالماء</span>
+                            <span class="text-[11px] text-emerald-400">طاقة نووية ممتدة</span>
+                        </div>
+                    </div>
+
+                    <!-- Food Items Container (High-Calories to reduce/avoid - hidden initially) -->
+                    <div id="foods-low-container" class="grid grid-cols-2 sm:grid-cols-3 gap-4 hidden">
+                        <!-- Potato Chips -->
+                        <div onclick="inspectFood('رقائق البطاطس المقلية (الشيبس)', 'تمتص زيوت القلي وتصبح قنبلة سعرات صامتة دون أي قيمة غذائية أو شبع يذكر.', 'كيس صغير 50 جرام', '270 سعر حراري', '🍟')" class="bg-slate-900/40 hover:bg-rose-950/20 p-4 rounded-xl border border-slate-800 hover:border-rose-700/60 transition duration-300 cursor-pointer text-center group">
+                            <span class="text-3xl block mb-2 group-hover:scale-125 transition">🍟</span>
+                            <span class="block text-sm font-bold text-slate-200">البطاطس المقلية</span>
+                            <span class="text-[11px] text-rose-400">قنبلة سعرات زيتية</span>
+                        </div>
+                        <!-- White Bread -->
+                        <div onclick="inspectFood('الخبز الأبيض والصمون', 'يرفع سكر الدم فجأة ثم يخفضه بسرعة ليجعلك ترتجف جوعاً بعد ساعة واحدة فقط من التهامه.', 'صمونة واحدة أو رغيف صغير', '180 سعر حراري', '🥖')" class="bg-slate-900/40 hover:bg-rose-950/20 p-4 rounded-xl border border-slate-800 hover:border-rose-700/60 transition duration-300 cursor-pointer text-center group">
+                            <span class="text-3xl block mb-2 group-hover:scale-125 transition">🥖</span>
+                            <span class="block text-sm font-bold text-slate-200">الخبز الأبيض والصمون</span>
+                            <span class="text-[11px] text-rose-400">مثير الجوع المفاجئ</span>
+                        </div>
+                        <!-- Soda -->
+                        <div onclick="inspectFood('المشروبات الغازية السكرية', 'سعرات سائلة خالية لا يراها عقلك كطعام، فتشرب مئات السعرات دون أدنى إحساس بالامتلاء.', 'علبة كولا واحدة 330 مل', '140 سعر حراري', '🥤')" class="bg-slate-900/40 hover:bg-rose-950/20 p-4 rounded-xl border border-slate-800 hover:border-rose-700/60 transition duration-300 cursor-pointer text-center group">
+                            <span class="text-3xl block mb-2 group-hover:scale-125 transition">🥤</span>
+                            <span class="block text-sm font-bold text-slate-200">المشروبات الغازية</span>
+                            <span class="text-[11px] text-rose-400">خديعة السعرات السائلة</span>
+                        </div>
+                        <!-- Chocolate Doughnut -->
+                        <div onclick="inspectFood('الدونات والحلويات المقلية', 'دقيق وسكر وزيت من أسوأ الدهون التي تخبر جسدك بضرورة الاحتفاظ بدهونه للأبد وعدم التخلي عنها.', 'حبة دونات واحدة', '350 سعر حراري', '🍩')" class="bg-slate-900/40 hover:bg-rose-950/20 p-4 rounded-xl border border-slate-800 hover:border-rose-700/60 transition duration-300 cursor-pointer text-center group">
+                            <span class="text-3xl block mb-2 group-hover:scale-125 transition">🍩</span>
+                            <span class="block text-sm font-bold text-slate-200">الدونات المشبعة بالأصباغ</span>
+                            <span class="text-[11px] text-rose-400">مدمر الخلية الحارق</span>
+                        </div>
+                        <!-- Seed Oils -->
+                        <div onclick="inspectFood('زيوت الطبخ المكررة (سمن صناعي وزيوت نباتية مكررة)', 'ملعقة واحدة صغيرة منها تعادل المشي لنصف ساعة لحرقها! زِد من مسلوق طعامك وتجنبها تماماً.', 'ملعقة طعام واحدة', '120 سعر حراري', '🛢️')" class="bg-slate-900/40 hover:bg-rose-950/20 p-4 rounded-xl border border-slate-800 hover:border-rose-700/60 transition duration-300 cursor-pointer text-center group">
+                            <span class="text-3xl block mb-2 group-hover:scale-125 transition">🛢️</span>
+                            <span class="block text-sm font-bold text-slate-200">زيوت القلي المكررة</span>
+                            <span class="text-[11px] text-rose-400">ملعقة تدمير الحمية</span>
+                        </div>
+                        <!-- White Sugar -->
+                        <div onclick="inspectFood('السكر الأبيض المصنع', 'الغذاء المفضل للدهون الحشوية. يمنع هرمون الشبع (اللبتين) من إيصال الإشارة الحيوية لدماغك.', 'ملعقة سكر واحدة', '40 سعر حراري', '🍬')" class="bg-slate-900/40 hover:bg-rose-950/20 p-4 rounded-xl border border-slate-800 hover:border-rose-700/60 transition duration-300 cursor-pointer text-center group">
+                            <span class="text-3xl block mb-2 group-hover:scale-125 transition">🍬</span>
+                            <span class="block text-sm font-bold text-slate-200">السكر والحلويات الصغيرة</span>
+                            <span class="text-[11px] text-rose-400">معطل مرسلات الشبع</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Food Alchemy Inspector Area -->
+            <div class="lg:col-span-5 glass-panel rounded-3xl p-6 md:p-8 border border-slate-800 flex flex-col justify-between items-center text-center relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-b from-purple-500/5 to-transparent pointer-events-none"></div>
+                <div class="w-full">
+                    <h4 class="text-sm font-bold text-slate-400 uppercase tracking-widest mb-6 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-wand-magic"></i> جهاز فحص المكونات التفاعلي
+                    </h4>
+
+                    <!-- Default View -->
+                    <div id="inspector-default" class="py-12 flex flex-col items-center justify-center gap-4">
+                        <div class="w-24 h-24 rounded-full border-2 border-dashed border-slate-700 flex items-center justify-center animate-spin">
+                            <i class="fa-solid fa-cookie-bite text-4xl text-slate-500"></i>
+                        </div>
+                        <p class="text-slate-400 text-sm max-w-xs leading-relaxed">
+                            اختر أي طعام من القائمة اليسرى لتبدأ عملية المسح الطيفي وتحليل طاقته فوراً!
+                        </p>
+                    </div>
+
+                    <!-- Active View (Hidden initially) -->
+                    <div id="inspector-active" class="hidden flex flex-col items-center gap-4 animate-fade-in">
+                        <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-pink-500 to-purple-600 flex items-center justify-center text-5xl shadow-2xl pulse-element" id="inspect-icon">
+                            🥚
+                        </div>
+                        <h5 class="text-2xl font-black text-white mt-2" id="inspect-title">البيض المسلوق</h5>
+                        <div class="px-3 py-1 bg-purple-500/20 border border-purple-500/40 text-purple-300 rounded-full text-xs font-semibold" id="inspect-portion">
+                            الحصة الكونية: بيضتان مسلوقتان
+                        </div>
+                        <p class="text-slate-300 text-sm max-w-sm mt-3 leading-relaxed" id="inspect-description">
+                            تفاصيل الطعام الكيميائية وتأثيرها المباشر في تفكيك خلايا الدهون الخاصة بك.
+                        </p>
+
+                        <div class="w-full bg-slate-950/80 rounded-xl p-4 border border-slate-800 mt-4 flex items-center justify-between">
+                            <span class="text-xs text-slate-400">انبعاث الطاقة المباشر:</span>
+                            <span class="text-xl font-scifi font-bold text-pink-400" id="inspect-calories">140 سعر حراري</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-full mt-6 text-xs text-slate-500 border-t border-slate-900 pt-4">
+                    مستشعرات الطاقة متصلة بوزن المستخدم الحالي لتحسين الكفاءة الحيوية.
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Home Exercise Hologram Bay -->
+        <section id="exercise-bay" class="glass-panel rounded-3xl p-6 md:p-10 border border-cyan-800/40 relative">
+            <div class="absolute -top-12 left-10 w-44 h-44 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="text-center mb-10">
+                <span class="px-3 py-1 bg-cyan-500/10 text-cyan-400 rounded-lg text-xs font-bold border border-cyan-500/30">حرق منزلي بدون أجهزة</span>
+                <h3 class="text-3xl font-black text-cyan-300 mt-2 flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-compass-drafting animate-spin" style="animation-duration: 4s;"></i>
+                    محاكي الهولوغرام الحركي والتمارين الذرية
+                </h3>
+                <p class="text-sm text-slate-400 mt-2">اختر تمريناً ليعرض لك المحاكي الهيدروليكي كيفية أدائه منزلياً بنجاح مع التوجيهات الدقيقة</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                
+                <!-- Exercises List Selector (Left side) -->
+                <div class="lg:col-span-5 flex flex-col gap-4">
+                    <!-- Exercise 1 -->
+                    <button onclick="setHologram('squat')" id="btn-ex-squat" class="w-full text-right p-4 rounded-2xl bg-cyan-950/40 border-2 border-cyan-500 text-cyan-100 flex items-center gap-4 transition duration-300 transform hover:scale-[1.02]">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-500/20 flex items-center justify-center text-cyan-400 text-xl font-bold">01</div>
+                        <div>
+                            <span class="block font-black text-base text-cyan-300">تمرين القرفصاء الكوني (Squats)</span>
+                            <span class="text-xs text-slate-400">يستهدف عضلات الفخذ والمؤخرة، حارق هائل للسعرات.</span>
+                        </div>
+                    </button>
+                    <!-- Exercise 2 -->
+                    <button onclick="setHologram('jacks')" id="btn-ex-jacks" class="w-full text-right p-4 rounded-2xl bg-slate-900/50 border border-slate-800 text-slate-300 flex items-center gap-4 transition duration-300 transform hover:scale-[1.02] hover:bg-slate-800">
+                        <div class="w-12 h-12 rounded-xl bg-slate-800 flex items-center justify-center text-slate-400 text-xl font-bold">02</div>
+                        <div>
+                            <span class="block font-black text-base text-slate-300">القفز المتفجر (Jumping Jacks)</span>
+                            <span class="text-xs text-slate-400">تنشيط فوري لنظام الكارديو وتفكيك سريع لكتل الدهون.</span>
+                        </div>
+                    </button>
+                    <!-- Exercise 3 -->
+                    <button onclick="setHologram('plank')" id="btn-ex-plank" class="w-full text-right p-4 rounded-2xl bg-slate-900/50 border border-slate-800 text-slate-300 flex items-center gap-4 transition duration-300 transform hover:scale-[1.02] hover:bg-slate-800">
+                        <div class="w-12 h-12 rounded-xl bg-slate-800 flex items-center justify-center text-slate-400 text-xl font-bold">03</div>
+                        <div>
+                            <span class="block font-black text-base text-slate-300">درع الثبات الجاذبي (Plank)</span>
+                            <span class="text-xs text-slate-400">يقوي عضلات البطن والعمود الفقري ويمنحك توازناً كونياً.</span>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Hologram Interactive Display (Right side) -->
+                <div class="lg:col-span-7 flex flex-col items-center">
+                    <div class="w-full max-w-md aspect-video md:aspect-square bg-slate-950/90 rounded-3xl border-2 border-cyan-500/40 p-6 flex flex-col justify-between items-center relative overflow-hidden neon-border-cyan">
+                        <!-- Holographic scanner line effect -->
+                        <div class="absolute left-0 w-full h-1 bg-gradient-to-r from-transparent via-cyan-400 to-transparent top-0 animate-pulse" style="animation-duration: 2s; animation-iteration-count: infinite;" id="scannerLine"></div>
+
+                        <!-- Top stats bar -->
+                        <div class="w-full flex justify-between text-xs font-scifi text-cyan-400">
+                            <span>MODE: HOLOGRAM_ACTIVE</span>
+                            <span class="animate-pulse">🔴 RECORDING VECTORS</span>
+                        </div>
+
+                        <!-- Interactive Animated Humanoid SVG! (Moves based on selected exercise!) -->
+                        <div class="w-full h-64 flex items-center justify-center relative">
+                            <!-- SQUAT ANIMATION SVG -->
+                            <svg id="svg-squat" class="w-48 h-48 text-cyan-400" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <!-- Head -->
+                                <circle cx="50" cy="20" r="5" class="animate-bounce" style="animation-duration: 2s;"/>
+                                <!-- Spine -->
+                                <path d="M50,25 L50,45" id="squat-spine" />
+                                <!-- Arms -->
+                                <path d="M30,30 L50,32 L70,30" id="squat-arms" />
+                                <!-- Pelvis -->
+                                <path d="M40,45 L60,45" />
+                                <!-- Left Leg -->
+                                <path d="M40,45 L35,55 L35,75" id="squat-leg-l" />
+                                <!-- Right Leg -->
+                                <path d="M60,45 L65,55 L65,75" id="squat-leg-r" />
+                                <!-- Feet platform -->
+                                <line x1="20" y1="75" x2="80" y2="75" stroke="rgba(6, 182, 212, 0.3)" stroke-width="2" />
+                            </svg>
+
+                            <!-- JUMPING JACKS ANIMATION SVG (Hidden initially) -->
+                            <svg id="svg-jacks" class="w-48 h-48 text-purple-400 hidden" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <!-- Head -->
+                                <circle cx="50" cy="15" r="5" />
+                                <!-- Spine -->
+                                <path d="M50,20 L50,45" />
+                                <!-- Arms -->
+                                <path d="M20,20 L50,28 L80,20" id="jacks-arms" />
+                                <!-- Pelvis -->
+                                <path d="M40,45 L60,45" />
+                                <!-- Legs -->
+                                <path d="M40,45 L30,70 L20,75" id="jacks-leg-l" />
+                                <path d="M60,45 L70,70 L80,75" id="jacks-leg-r" />
+                                <!-- Feet platform -->
+                                <line x1="20" y1="75" x2="80" y2="75" stroke="rgba(139, 92, 246, 0.3)" stroke-width="2" />
+                            </svg>
+
+                            <!-- PLANK ANIMATION SVG (Hidden initially) -->
+                            <svg id="svg-plank" class="w-48 h-48 text-pink-400 hidden" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <!-- Head -->
+                                <circle cx="75" cy="50" r="5" />
+                                <!-- Spine & body aligned horizontally -->
+                                <path d="M70,53 L35,55" />
+                                <!-- Arms supportive -->
+                                <path d="M68,55 L65,70 L60,70" />
+                                <!-- Legs aligned -->
+                                <path d="M35,55 L20,62 M35,55 L18,65" />
+                                <!-- Ground platform -->
+                                <line x1="10" y1="72" x2="90" y2="72" stroke="rgba(236, 72, 153, 0.3)" stroke-width="2" />
+                            </svg>
+                        </div>
+
+                        <!-- Instruction Panel -->
+                        <div class="w-full bg-slate-900/80 p-4 rounded-2xl border border-cyan-800/40 text-center text-xs text-slate-300">
+                            <span class="block font-black text-cyan-400 mb-1" id="hologram-exercise-name">تمرين القرفصاء (Squats)</span>
+                            <p id="hologram-exercise-guide">اثنِ ركبتيك وكأنك تجلس على كرسي ماليء الهواء، حافظ على استقامة ظهرك وادفع بوزنك للأعلى!</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Extreme Sci-Fi Cosmic Portal (Mind-blowing / Fantasy feature) -->
+    <section class="relative z-10 max-w-7xl mx-auto px-4 py-8 md:py-12 mb-16">
+        <div class="glass-panel rounded-3xl p-6 md:p-10 border border-amber-500/30 text-center relative overflow-hidden">
+            <div class="absolute -bottom-16 -left-16 w-56 h-56 bg-amber-500/5 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <h3 class="text-2xl font-black text-amber-300 mb-4 flex items-center justify-center gap-2">
+                <i class="fa-solid fa-space-shuttle animate-bounce"></i> البوابة الفائقة لتسريع الجدول الزمني للحرق
+            </h3>
+            <p class="text-sm text-slate-300 max-w-2xl mx-auto mb-8 leading-relaxed">
+                هل مللت من فترات الانتظار الطويلة لتشاهد نزول وزنك؟ اضغط على زر "بوابة تسريع الحرق" لحساب التشتت الذري والمسار المتوقع لكتلتك خلال الـ 30 يوماً القادمة، وافتح تفعيل الترددات تحت الصوتية فوراً.
+            </p>
+
+            <button onclick="activateCosmicPortal()" class="px-8 py-3.5 bg-gradient-to-r from-amber-500 to-red-600 text-slate-950 font-black text-sm rounded-xl transition duration-300 transform hover:scale-105 hover:-rotate-1 shadow-lg flex items-center gap-3 mx-auto">
+                <i class="fa-solid fa-gauge-high"></i>
+                تشغيل بوابة السفر عبر الزمن الكتلي
+            </button>
+
+            <!-- Hologram Projection Graph for target progress -->
+            <div id="portal-projection" class="mt-8 hidden animate-fade-in bg-slate-950/60 p-6 rounded-2xl border border-slate-800 text-right">
+                <h4 class="text-base font-bold text-amber-400 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-chart-area"></i> الخارطة الزمنية للتبديد الكتلي المتوقع:
+                </h4>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                        <span class="text-xs text-slate-400 block">اليوم الأول (البداية)</span>
+                        <span class="text-lg font-scifi font-bold text-white" id="proj-day-1">-- كجم</span>
+                        <span class="text-[10px] text-slate-500 block mt-1">تشفير الجينات وتنشيط الذبذبات</span>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                        <span class="text-xs text-slate-400 block">اليوم العاشر</span>
+                        <span class="text-lg font-scifi font-bold text-cyan-400" id="proj-day-10">-- كجم</span>
+                        <span class="text-[10px] text-cyan-500 block mt-1">تطهير سوائل الجسد وبدء الحرق الفعلي</span>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                        <span class="text-xs text-slate-400 block">اليوم العشرين</span>
+                        <span class="text-lg font-scifi font-bold text-purple-400" id="proj-day-20">-- كجم</span>
+                        <span class="text-[10px] text-purple-500 block mt-1">تسارع عملية التفكيك لكتل الخلايا</span>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                        <span class="text-xs text-slate-400 block">اليوم الثلاثين (التحول الشامل)</span>
+                        <span class="text-lg font-scifi font-bold text-pink-400" id="proj-day-30">-- كجم</span>
+                        <span class="text-[10px] text-pink-500 block mt-1">استقرار الطاقة الكونية للكتلة</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer with customized copyright notice as requested by user -->
+    <footer class="relative z-10 w-full glass-panel border-t border-purple-950 py-8 px-6 text-center">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-atom text-cyan-400 animate-spin"></i>
+                <span class="text-sm text-slate-400 font-bold">مختبر التشتيت الكتلي الذاتي الأسطوري</span>
+            </div>
+            
+            <!-- Custom requested footer text -->
+            <div class="text-sm font-semibold tracking-wide">
+                <span class="text-slate-500">جميع الحقوق محفوظة لصالح العقل المدبر</span>
+                <span class="inline-flex items-center gap-1 text-transparent bg-gradient-to-r from-cyan-400 to-pink-500 bg-clip-text font-black text-base mx-1 hover:scale-105 transition-transform cursor-pointer">
+                    محمد ماجد الفريجي <span class="text-xs text-pink-500 font-bold">®</span>
+                </span>
+            </div>
+
+            <div class="text-xs text-slate-500 font-scifi">
+                EMISSIONS LEVEL: ZERO RADS
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Logic scripts -->
+    <script>
+        // Interactive Canvas Particle Background
+        const canvas = document.getElementById('cosmicCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = Math.random() * 0.4 - 0.2;
+                this.speedY = Math.random() * 0.4 - 0.2;
+                this.color = Math.random() > 0.5 ? 'rgba(6, 182, 212, 0.4)' : 'rgba(139, 92, 246, 0.3)';
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.x > canvas.width || this.x < 0) this.speedX *= -1;
+                if (this.y > canvas.height || this.y < 0) this.speedY *= -1;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const count = Math.min(Math.floor(canvas.width / 15), 100);
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle());
+            }
+        }
+        initParticles();
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // Active State tracking
+        let selectedGender = 'male';
+        let customAudioCtx = null;
+        let binauralOscillator = null;
+        let soundIsActive = false;
+
+        // Custom overlay notification toast
+        function showNotification(title, message, type = 'info') {
+            const container = document.getElementById('notification-container');
+            const card = document.createElement('div');
+            card.className = `p-4 rounded-xl border glass-panel transition-all duration-300 transform translate-y-5 opacity-0 flex items-start gap-3 w-80 shadow-2xl ${
+                type === 'success' ? 'border-emerald-500/40 text-emerald-300' :
+                type === 'pink' ? 'border-pink-500/40 text-pink-300' :
+                type === 'cyan' ? 'border-cyan-500/40 text-cyan-300' :
+                'border-purple-500/40 text-purple-300'
+            }`;
+            
+            const icon = type === 'success' ? 'fa-circle-check' : 'fa-circle-info';
+
+            card.innerHTML = `
+                <div class="mt-0.5"><i class="fa-solid ${icon} text-lg"></i></div>
+                <div class="flex-1">
+                    <h5 class="font-bold text-xs">${title}</h5>
+                    <p class="text-xs text-slate-300 mt-1">${message}</p>
+                </div>
+            `;
+            container.appendChild(card);
+            
+            setTimeout(() => {
+                card.classList.remove('translate-y-5', 'opacity-0');
+            }, 50);
+
+            setTimeout(() => {
+                card.classList.add('translate-y-5', 'opacity-0');
+                setTimeout(() => card.remove(), 300);
+            }, 4000);
+        }
+
+        // Live weight scatter simulation counter on hero
+        let liveScatter = 0;
+        setInterval(() => {
+            liveScatter += Math.random() * 0.00014;
+            document.getElementById('liveLossCounter').textContent = liveScatter.toFixed(6);
+        }, 120);
+
+        // Gender toggling
+        function setGender(gender) {
+            selectedGender = gender;
+            const maleBtn = document.getElementById('gender-male');
+            const femaleBtn = document.getElementById('gender-female');
+            
+            if (gender === 'male') {
+                maleBtn.className = "py-3 px-4 rounded-xl bg-cyan-950/40 border-2 border-cyan-500 text-cyan-300 font-bold transition flex items-center justify-center gap-2";
+                femaleBtn.className = "py-3 px-4 rounded-xl bg-slate-900/50 border border-slate-700 text-slate-400 font-bold transition flex items-center justify-center gap-2";
+                showNotification("تحديث الحالة الكونية", "تم مواءمة مستشعرات الكتلة على الهيكل الهيدروجيني الذكري.", "cyan");
+            } else {
+                femaleBtn.className = "py-3 px-4 rounded-xl bg-pink-950/40 border-2 border-pink-500 text-pink-300 font-bold transition flex items-center justify-center gap-2";
+                maleBtn.className = "py-3 px-4 rounded-xl bg-slate-900/50 border border-slate-700 text-slate-400 font-bold transition flex items-center justify-center gap-2";
+                showNotification("تحديث الحالة الكونية", "تم مواءمة مستشعرات الكتلة على الهيكل الهيدروجيني الأنثوي.", "pink");
+            }
+        }
+
+        // Interactive Web Audio Synth (Unbelievable Fantasy Feature)
+        document.getElementById('synthBtn').addEventListener('click', function() {
+            if (!soundIsActive) {
+                try {
+                    customAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                    
+                    // Create Binaural effect (two distinct frequencies that simulate brain entrainment for deep focus / cellular activation)
+                    const oscL = customAudioCtx.createOscillator();
+                    const oscR = customAudioCtx.createOscillator();
+                    const merger = customAudioCtx.createChannelMerger(2);
+                    const gainNode = customAudioCtx.createGain();
+
+                    oscL.type = 'sine';
+                    oscL.frequency.setValueAtTime(432, customAudioCtx.currentTime); // Sound healing cosmic frequency
+                    
+                    oscR.type = 'sine';
+                    oscR.frequency.setValueAtTime(436, customAudioCtx.currentTime); // 4Hz difference (Theta wave simulation for fat burning metabolism)
+
+                    oscL.connect(merger, 0, 0);
+                    oscR.connect(merger, 0, 1);
+                    merger.connect(gainNode);
+                    gainNode.connect(customAudioCtx.destination);
+
+                    // Set volume to a gentle pleasant whisper level
+                    gainNode.gain.setValueAtTime(0.08, customAudioCtx.currentTime);
+
+                    oscL.start();
+                    oscR.start();
+
+                    binauralOscillator = [oscL, oscR];
+                    soundIsActive = true;
+                    
+                    this.innerHTML = `<i class="fa-solid fa-ban text-red-400"></i> إيقاف ذبذبات حرق الدهون`;
+                    this.classList.remove('border-purple-500');
+                    this.classList.add('border-red-500');
+                    
+                    showNotification("تنشيط الخلية الذرية", "تم توليد موجات 432Hz و 436Hz العلاجية بنجاح عبر مكبرات الصوت الخاصة بك لزيادة حرق السعرات بشكل لا واعي!", "success");
+                } catch(e) {
+                    showNotification("خطأ فني كوني", "يتعذر تفعيل الصوت في متصفحك الحالي، تأكد من إعطاء إذن الوصول للصوت.", "pink");
+                }
+            } else {
+                if (binauralOscillator) {
+                    binauralOscillator.forEach(o => o.stop());
+                }
+                soundIsActive = false;
+                this.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles"></i> تفعيل ذبذبات حرق الدهون`;
+                this.classList.remove('border-red-500');
+                this.classList.add('border-purple-500');
+                showNotification("إيقاف الترددات", "تم تعطيل الموجات الكهرومغناطيسية المنعشة وتوقف البث الحاد.", "info");
+            }
+        });
+
+        // Food Category Switcher
+        function switchFoodTab(category) {
+            const highBtn = document.getElementById('tab-high');
+            const lowBtn = document.getElementById('tab-low');
+            const highContainer = document.getElementById('foods-high-container');
+            const lowContainer = document.getElementById('foods-low-container');
+
+            if (category === 'high') {
+                highBtn.className = "px-4 py-2 rounded-xl bg-emerald-950/50 border border-emerald-500 text-emerald-300 text-xs md:text-sm font-bold transition";
+                lowBtn.className = "px-4 py-2 rounded-xl bg-slate-900/50 border border-slate-800 text-slate-400 text-xs md:text-sm font-bold transition";
+                highContainer.classList.remove('hidden');
+                lowContainer.classList.add('hidden');
+            } else {
+                lowBtn.className = "px-4 py-2 rounded-xl bg-rose-950/50 border border-rose-500 text-rose-300 text-xs md:text-sm font-bold transition";
+                highBtn.className = "px-4 py-2 rounded-xl bg-slate-900/50 border border-slate-800 text-slate-400 text-xs md:text-sm font-bold transition";
+                lowContainer.classList.remove('hidden');
+                highContainer.classList.add('hidden');
+            }
+        }
+
+        // Inspecting Foods
+        function inspectFood(title, description, portion, calories, icon) {
+            document.getElementById('inspector-default').classList.add('hidden');
+            const activeView = document.getElementById('inspector-active');
+            activeView.classList.remove('hidden');
+
+            document.getElementById('inspect-icon').textContent = icon;
+            document.getElementById('inspect-title').textContent = title;
+            document.getElementById('inspect-portion').textContent = `الحصة الكونية الموصى بها: ${portion}`;
+            document.getElementById('inspect-description').textContent = description;
+            document.getElementById('inspect-calories').textContent = calories;
+
+            showNotification("مسح طيفي للأغذية", `تم جلب البنية الأساسية لـ ${title} بنجاح.`, "cyan");
+        }
+
+        // Calculations Logic for the Biological Blueprint
+        function calculateCosmicFate() {
+            const weight = parseFloat(document.getElementById('input-weight').value);
+            const height = parseFloat(document.getElementById('input-height').value);
+            const age = parseInt(document.getElementById('input-age').value);
+            const activity = parseFloat(document.getElementById('input-activity').value);
+            const targetWeight = parseFloat(document.getElementById('input-target').value);
+
+            if (isNaN(weight) || isNaN(height) || isNaN(age) || isNaN(targetWeight)) {
+                showNotification("مدخلات ناقصة", "يرجى تعبئة الحقول البيولوجية كافة لتتمكن الخوارزمية من تحليل الجسد.", "pink");
+                return;
+            }
+
+            if (targetWeight >= weight) {
+                showNotification("خلل في التوجيه", "الوزن المستهدف يجب أن يكون أقل من وزنك الحالي لتشغيل محركات التفكيك الحراكي!", "pink");
+                return;
+            }
+
+            // Mifflin-St Jeor Equation for BMR
+            let bmr = 0;
+            if (selectedGender === 'male') {
+                bmr = (10 * weight) + (6.25 * height) - (5 * age) + 5;
+            } else {
+                bmr = (10 * weight) + (6.25 * height) - (5 * age) - 161;
+            }
+
+            // TDEE (Total Daily Energy Expenditure)
+            const tdee = bmr * activity;
+            // Target daily calories for fat loss (deficit of 500 calories, minimum 1200)
+            const targetCalories = Math.max(tdee - 500, 1200);
+
+            // Estimated Body Fat percentage using BMI metric estimate
+            const bmi = weight / ((height / 100) * (height / 100));
+            let bodyFatPct = 0;
+            if (selectedGender === 'male') {
+                bodyFatPct = (1.20 * bmi) + (0.23 * age) - 16.2;
+            } else {
+                bodyFatPct = (1.20 * bmi) + (0.23 * age) - 5.4;
+            }
+            bodyFatPct = Math.max(5, Math.min(bodyFatPct, 60)); // clamp between 5% and 60%
+
+            // Mass to lose
+            const massToLose = weight - targetWeight;
+
+            // Cosmic equivalence - Fun Unbelievable metrics
+            // E = mc^2 calculation mock (how much energy in joules is stored in that fat!)
+            const speedOfLight = 3e8;
+            const energyJoules = massToLose * speedOfLight * speedOfLight;
+            const stellarDustGram = (massToLose * 0.12).toFixed(1); // 12% is converted to cosmic dust analogy
+
+            // Display Results
+            document.getElementById('res-fat-pct').textContent = `${bodyFatPct.toFixed(1)} %`;
+            document.getElementById('res-calories-maintain').textContent = `${Math.round(tdee)} kcal`;
+            document.getElementById('res-mass-to-lose').textContent = `${massToLose} كجم`;
+            document.getElementById('res-calories-burn').textContent = `${Math.round(targetCalories)} kcal`;
+            document.getElementById('res-cosmic-energy').textContent = `${stellarDustGram}g غبار نجمي`;
+
+            // Calculate Macronutrient breakdown
+            // Protein: 2.0g per kg of weight
+            const proteinG = Math.round(weight * 2.0);
+            const proteinCal = proteinG * 4;
+            // Fats: 25% of target calories
+            const fatsCal = targetCalories * 0.25;
+            const fatsG = Math.round(fatsCal / 9);
+            // Carbs: The rest of the calories
+            const carbsCal = targetCalories - proteinCal - fatsCal;
+            const carbsG = Math.round(Math.max(carbsCal / 4, 30));
+
+            // Set Macro labels
+            document.getElementById('macro-protein-g').textContent = `${proteinG} جرام (مثل صدور دجاج)`;
+            document.getElementById('macro-carbs-g').textContent = `${carbsG} جرام (مثل بطاطس مسلوقة)`;
+            document.getElementById('macro-fats-g').textContent = `${fatsG} جرام (مثل صفار البيض)`;
+
+            // Set progress bars
+            const totalMacros = proteinG + carbsG + fatsG;
+            document.getElementById('bar-protein').style.width = `${(proteinG / totalMacros) * 100}%`;
+            document.getElementById('bar-carbs').style.width = `${(carbsG / totalMacros) * 100}%`;
+            document.getElementById('bar-fats').style.width = `${(fatsG / totalMacros) * 100}%`;
+
+            // Reveal panel smoothly
+            const panel = document.getElementById('results-panel');
+            panel.classList.remove('hidden');
+            panel.scrollIntoView({ behavior: 'smooth' });
+
+            showNotification("اكتمل تشفير الكيانات الحيوية", "تم بناء خارطة تدمير كتلة الخلايا بأمان.", "success");
+        }
+
+        // Active Exercise Hologram Selector
+        function setHologram(exercise) {
+            // Update Active buttons styling
+            const btnSquat = document.getElementById('btn-ex-squat');
+            const btnJacks = document.getElementById('btn-ex-jacks');
+            const btnPlank = document.getElementById('btn-ex-plank');
+
+            const svgSquat = document.getElementById('svg-squat');
+            const svgJacks = document.getElementById('svg-jacks');
+            const svgPlank = document.getElementById('svg-plank');
+
+            const exName = document.getElementById('hologram-exercise-name');
+            const exGuide = document.getElementById('hologram-exercise-guide');
+
+            // Hide all SVGs
+            svgSquat.classList.add('hidden');
+            svgJacks.classList.add('hidden');
+            svgPlank.classList.add('hidden');
+
+            // Reset classes
+            btnSquat.className = btnJacks.className = btnPlank.className = "w-full text-right p-4 rounded-2xl bg-slate-900/50 border border-slate-800 text-slate-300 flex items-center gap-4 transition duration-300 transform hover:scale-[1.02] hover:bg-slate-800";
+
+            if (exercise === 'squat') {
+                btnSquat.className = "w-full text-right p-4 rounded-2xl bg-cyan-950/40 border-2 border-cyan-500 text-cyan-100 flex items-center gap-4 transition duration-300 transform hover:scale-[1.02]";
+                svgSquat.classList.remove('hidden');
+                exName.textContent = "تمرين القرفصاء الكوني (Squats)";
+                exGuide.textContent = "قف باستقامة مباعداً بين قدميك، اهبط بحوضك للخلف وللأسفل ببطء وحافظ على استقامة الظهر، ثم ارتفع مجدداً بقوة عضلات الفخذ!";
+                showNotification("تمكين المحاكي الهولوجرامي", "توليد مصفوفة القرفصاء الهيدروليكية بنجاح.", "cyan");
+            } else if (exercise === 'jacks') {
+                btnJacks.className = "w-full text-right p-4 rounded-2xl bg-purple-950/40 border-2 border-purple-500 text-purple-100 flex items-center gap-4 transition duration-300 transform hover:scale-[1.02]";
+                svgJacks.classList.remove('hidden');
+                exName.textContent = "القفز المتفجر (Jumping Jacks)";
+                exGuide.textContent = "ابدأ بضم ذراعيك وقدميك، ثم اقفز مباعداً بين قدميك للأطراف وارفع يديك لتلتقيا فوق رأسك، كرر هذا الإيقاع بلا توقف لزيادة نبض قلبك!";
+                showNotification("تمكين المحاكي الهولوجرامي", "توليد هولوجرام تفجير الدهون المتسارع.", "purple");
+            } else if (exercise === 'plank') {
+                btnPlank.className = "w-full text-right p-4 rounded-2xl bg-pink-950/40 border-2 border-pink-500 text-pink-100 flex items-center gap-4 transition duration-300 transform hover:scale-[1.02]";
+                svgPlank.classList.remove('hidden');
+                exName.textContent = "درع الثبات الجاذبي (Plank)";
+                exGuide.textContent = "اتخذ وضعية الضغط مستنداً على ساعديك بدلاً من كفيك، حافظ على استقامة الرأس والظهر والحوض بشكل أفقي كلي، واثبت لمدة 30-60 ثانية!";
+                showNotification("تمكين المحاكي الهولوجرامي", "تثبيت مصفوفة الجاذبية المستقرة للبطن الخارقة.", "pink");
+            }
+        }
+
+        // Active Squat Animation logic
+        let squatDir = 1;
+        let squatVal = 55;
+        setInterval(() => {
+            const legL = document.getElementById('squat-leg-l');
+            const legR = document.getElementById('squat-leg-r');
+            const spine = document.getElementById('squat-spine');
+            const arms = document.getElementById('squat-arms');
+            
+            if (legL && legR && spine && arms) {
+                squatVal += squatDir * 1.2;
+                if (squatVal > 68) squatDir = -1;
+                if (squatVal < 45) squatDir = 1;
+
+                // Dynamically modify the leg vectors to visually squat
+                legL.setAttribute('d', `M40,45 L30,${squatVal} L35,75`);
+                legR.setAttribute('d', `M60,45 L70,${squatVal} L65,75`);
+                spine.setAttribute('d', `M50,${25 + (squatVal-55)/3} L50,45`);
+                arms.setAttribute('d', `M25,${30 + (squatVal-55)} L50,32 L75,${30 + (squatVal-55)}`);
+            }
+        }, 50);
+
+        // Active Jacks Animation logic
+        let jackDir = 1;
+        let jackArmY = 20;
+        setInterval(() => {
+            const arms = document.getElementById('jacks-arms');
+            const legL = document.getElementById('jacks-leg-l');
+            const legR = document.getElementById('jacks-leg-r');
+
+            if (arms && legL && legR) {
+                jackArmY += jackDir * 2.5;
+                if (jackArmY > 60) jackDir = -1;
+                if (jackArmY < 15) jackDir = 1;
+
+                // Set arms elevation and feet widening in dynamic rhythm
+                arms.setAttribute('d', `M${30 - (35 - jackArmY)/2},${jackArmY} L50,28 L${70 + (35 - jackArmY)/2},${jackArmY}`);
+                legL.setAttribute('d', `M40,45 L${35 - (35 - jackArmY)/3},70 L20,75`);
+                legR.setAttribute('d', `M60,45 L${65 + (35 - jackArmY)/3},70 L80,75`);
+            }
+        }, 55);
+
+        // Cosmic Portal Time Travel
+        function activateCosmicPortal() {
+            const weight = parseFloat(document.getElementById('input-weight').value);
+            const targetWeight = parseFloat(document.getElementById('input-target').value);
+
+            if (isNaN(weight) || isNaN(targetWeight)) {
+                showNotification("خلل بيولوجي", "يرجى ملء تفاصيل الوزن الحالي والمستهدف أولاً في الأعلى لتنشيط البوابة!", "pink");
+                return;
+            }
+
+            const totalLose = weight - targetWeight;
+            
+            // Projecting days progress
+            document.getElementById('proj-day-1').textContent = `${weight.toFixed(1)} كجم`;
+            document.getElementById('proj-day-10').textContent = `${(weight - (totalLose * 0.35)).toFixed(1)} كجم`;
+            document.getElementById('proj-day-20').textContent = `${(weight - (totalLose * 0.70)).toFixed(1)} كجم`;
+            document.getElementById('proj-day-30').textContent = `${targetWeight.toFixed(1)} كجم`;
+
+            const portalProj = document.getElementById('portal-projection');
+            portalProj.classList.remove('hidden');
+            portalProj.scrollIntoView({ behavior: 'smooth' });
+
+            showNotification("السفر عبر الزمن الكتلي", "تم تسريع محاكاة الأبعاد وتخطيط تفكك الخلايا بنجاح على مدار 30 يوماً!", "success");
+        }
+    </script>
+</body>
+</html>
+
+
